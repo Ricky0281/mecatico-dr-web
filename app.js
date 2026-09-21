@@ -216,13 +216,16 @@ const normalizeCity = (value) => String(value || '')
 function getDeliveryData(data = customerData) {
   const deliveryType = data?.deliveryType || customerForm?.querySelector('input[name="deliveryType"]:checked')?.value || '';
   const city = data?.city || customerForm?.elements.city?.value || '';
+  const neighborhood = data?.neighborhood || customerForm?.elements.neighborhood?.value || '';
 
   if (deliveryType === 'Recoger pedido') {
     return { type: deliveryType, label: '$0', fee: 0, total: getCartSubtotal(), isCali: false, isConfirmed: true };
   }
 
   if (deliveryType === 'Domicilio' && normalizeCity(city) === 'cali') {
-    return { type: deliveryType, label: formatPrice(CALI_DELIVERY_FEE), fee: CALI_DELIVERY_FEE, total: getCartSubtotal() + CALI_DELIVERY_FEE, isCali: true, isConfirmed: true };
+    const isTerranova = normalizeCity(neighborhood) === 'terranova';
+    const fee = isTerranova ? 0 : CALI_DELIVERY_FEE;
+    return { type: deliveryType, label: formatPrice(fee), fee, total: getCartSubtotal() + fee, isCali: true, isTerranova, isConfirmed: true };
   }
 
   if (deliveryType === 'Domicilio') {
@@ -400,7 +403,10 @@ function setDeliveryType() {
   if (deliveryNote) deliveryNote.hidden = !isHomeDelivery;
   if (isHomeDelivery && deliveryNote) {
     const city = customerForm?.elements.city?.value || '';
-    if (normalizeCity(city) === 'cali') {
+    const neighborhood = customerForm?.elements.neighborhood?.value || '';
+    if (normalizeCity(city) === 'cali' && normalizeCity(neighborhood) === 'terranova') {
+      deliveryNote.textContent = `Domicilio gratis para Terranova. Pedido mínimo en productos: ${formatPrice(CALI_MINIMUM_PRODUCTS)}.`;
+    } else if (normalizeCity(city) === 'cali') {
       deliveryNote.textContent = `Valor del domicilio en Cali: ${formatPrice(CALI_DELIVERY_FEE)}. Pedido mínimo en productos: ${formatPrice(CALI_MINIMUM_PRODUCTS)}.`;
     } else if (city.trim()) {
       deliveryNote.textContent = 'El valor del domicilio fuera de Cali se confirmará antes de realizar la entrega.';
@@ -413,6 +419,8 @@ function setDeliveryType() {
   });
   renderCart();
 }
+
+customerForm?.elements.neighborhood?.addEventListener('input', setDeliveryType);
 
 function openOrderPanel(panel) {
   if (!orderLayer || !panel) return;
@@ -521,7 +529,7 @@ function validateCustomerForm() {
       }
     }
   }
-  const deliveryData = getDeliveryData({ deliveryType, city: formData.get('city') });
+  const deliveryData = getDeliveryData({ deliveryType, city: formData.get('city'), neighborhood: formData.get('neighborhood') });
   if (deliveryData.isCali && getCartSubtotal() < CALI_MINIMUM_PRODUCTS) {
     const missing = CALI_MINIMUM_PRODUCTS - getCartSubtotal();
     showFormError(`Para domicilio, el pedido mínimo en productos es de ${formatPrice(CALI_MINIMUM_PRODUCTS)}. Te faltan ${formatPrice(missing)} para completar tu pedido.`);
