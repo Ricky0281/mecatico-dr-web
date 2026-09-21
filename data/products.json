@@ -1,0 +1,348 @@
+[
+  {
+    "name": "Papita Primavera Mediana",
+    "code": "115",
+    "category": "PAPITAS",
+    "presentation": "Mediana",
+    "weight": "60 g",
+    "price": 3200,
+    "image": null
+  },
+  {
+    "name": "Papa Primavera Familiar",
+    "code": "120",
+    "category": "PAPITAS",
+    "presentation": "Familiar",
+    "weight": "100 g",
+    "price": 6100,
+    "image": null
+  },
+  {
+    "name": "Papa Primavera Gigante",
+    "code": "125",
+    "category": "PAPITAS",
+    "presentation": "Gigante",
+    "weight": "150 g",
+    "price": 8400,
+    "image": null
+  },
+  {
+    "name": "Papita Primavera Super",
+    "code": "130",
+    "category": "PAPITAS",
+    "presentation": "Super",
+    "weight": "380 g",
+    "price": 20600,
+    "image": null
+  },
+  {
+    "name": "Papita Primavera Yumbo",
+    "code": "140",
+    "category": "PAPITAS",
+    "presentation": "Yumbo",
+    "weight": "500 g",
+    "price": 27900,
+    "image": null
+  },
+  {
+    "name": "Ripio Primavera",
+    "code": "150",
+    "category": "RIPIO",
+    "presentation": "Única presentación",
+    "weight": "500 g",
+    "price": 9900,
+    "image": null
+  },
+  {
+    "name": "Fosforitos Primavera Mediano",
+    "code": "170",
+    "category": "FOSFORITOS",
+    "presentation": "Mediano",
+    "weight": "80 g",
+    "price": 4700,
+    "image": null
+  },
+  {
+    "name": "Fosforitos Primavera Familiar",
+    "code": "175",
+    "category": "FOSFORITOS",
+    "presentation": "Familiar",
+    "weight": "200 g",
+    "price": 11800,
+    "image": null
+  },
+  {
+    "name": "Tostaditas de Plátano Primavera",
+    "code": "225",
+    "category": "TOSTADITAS",
+    "presentation": "Única presentación",
+    "weight": "80 g",
+    "price": 4100,
+    "image": null
+  },
+  {
+    "name": "Patacones Primavera Six Pack",
+    "code": "245",
+    "category": "PATACONES",
+    "presentation": "Six Pack",
+    "weight": "35 g x 6 / 210 g",
+    "price": 7650,
+    "image": null
+  },
+  {
+    "name": "Patacones Primavera Docena",
+    "code": "206",
+    "category": "PATACONES",
+    "presentation": "Docena",
+    "weight": "35 g x 12 / 420 g",
+    "price": 15300,
+    "image": null
+  },
+  {
+    "name": "Patacones Primavera Mediano",
+    "code": "210",
+    "category": "PATACONES",
+    "presentation": "Mediano",
+    "weight": "60 g",
+    "price": 2200,
+    "image": null
+  },
+  {
+    "name": "Patacones Primavera Familiar",
+    "code": "215",
+    "category": "PATACONES",
+    "presentation": "Familiar",
+    "weight": "180 g",
+    "price": 6300,
+    "image": null
+  },
+  {
+    "name": "Platanitos Primavera Limón Six Pack",
+    "code": "248",
+    "category": "PLATANITOS LIMÓN",
+    "presentation": "Six Pack",
+    "weight": "35 g x 6 / 210 g",
+    "price": 8900,
+    "image": null
+  },
+  {
+    "name": "Platanitos Primavera Limón Docena",
+    "code": "208",
+    "category": "PLATANITOS LIMÓN",
+    "presentation": "Docena",
+    "weight": "35 g x 12 / 420 g",
+    "price": 15800,
+    "image": null
+  },
+  {
+    "name": "Platanitos Primavera Limón Mediano",
+    "code": "212",
+    "category": "PLATANITOS LIMÓN",
+    "presentation": "Mediano",
+    "weight": "60 g",
+    "price": 2100,
+    "image": null
+  },
+  {
+    "name": "Maduritos Primavera Six Pack",
+    "code": "250",
+    "category": "MADURITOS",
+    "presentation": "Six Pack",
+    "weight": "35 g x 6 / 210 g",
+    "price": 8800,
+    "image": null
+  },
+  {
+    "name": "Maduritos Primavera Docena",
+    "code": "220",
+    "category": "MADURITOS",
+    "presentation": "Docena",
+    "weight": "35 g x 12 / 420 g",
+    "price": 15600,
+    "image": null
+  },
+  {
+    "name": "Maduritos Primavera Mediano",
+    "code": "235",
+    "category": "MADURITOS",
+    "presentation": "Mediano",
+    "weight": "60 g",
+    "price": 2100,
+    "image": null
+  },
+  {
+    "name": "Maduritos Primavera Familiar",
+    "code": "230",
+    "category": "MADURITOS",
+    "presentation": "Familiar",
+    "weight": "180 g",
+    "price": 5851,
+    "image": null
+  },
+  {
+    "name": "Picada Primavera Lonch Docena",
+    "code": "506",
+    "category": "PICADA PRIMAVERA LONCH",
+    "presentation": "Docena",
+    "weight": "35 g x 12 / 420 g",
+    "price": 19650,
+    "image": null
+  },
+  {
+    "name": "Picada Metalizada Docena",
+    "code": "505",
+    "category": "PICADA PRIMAVERA",
+    "presentation": "Docena",
+    "weight": "35 g x 12 / 420 g",
+    "price": 19350,
+    "image": null
+  },
+  {
+    "name": "Picada Primavera Mediana",
+    "code": "510",
+    "category": "PICADA PRIMAVERA",
+    "presentation": "Mediana",
+    "weight": "60 g",
+    "price": 3500,
+    "image": null
+  },
+  {
+    "name": "Picada Primavera Gigante",
+    "code": "520",
+    "category": "PICADA PRIMAVERA",
+    "presentation": "Gigante",
+    "weight": "200 g",
+    "price": 9500,
+    "image": null
+  },
+  {
+    "name": "Picada Primavera Super",
+    "code": "525",
+    "category": "PICADA PRIMAVERA",
+    "presentation": "Super",
+    "weight": "380 g",
+    "price": 21500,
+    "image": null
+  },
+  {
+    "name": "Picada Primavera Yumbo",
+    "code": "535",
+    "category": "PICADA PRIMAVERA",
+    "presentation": "Yumbo",
+    "weight": "600 g",
+    "price": 29800,
+    "image": null
+  },
+  {
+    "name": "Surtidas Primavera Tradicional",
+    "code": "605",
+    "category": "SURTIDAS",
+    "presentation": "Tradicional",
+    "weight": "300 g",
+    "price": 14750,
+    "flavors": ["Maduritos", "Patacones", "Picada", "Mayonesa", "Limón", "Pollo BBQ"],
+    "image": null
+  },
+  {
+    "name": "Papa Frita Liz Surtida Docena",
+    "code": "153",
+    "category": "FRITA LIZ SURTIDA",
+    "presentation": "Docena x 22 g",
+    "weight": "264 g",
+    "price": 11300,
+    "flavors": ["Mayonesa", "Limón", "Pollo BBQ"],
+    "image": null
+  },
+  {
+    "name": "Papa Frita Liz Super",
+    "code": "160",
+    "category": "PAPA FRITA LIZ",
+    "presentation": "Super",
+    "weight": "380 g",
+    "price": 17302,
+    "image": null
+  },
+  {
+    "name": "Papa Frita Liz Yumbo",
+    "code": "157",
+    "category": "PAPA FRITA LIZ",
+    "presentation": "Yumbo",
+    "weight": "600 g",
+    "price": 26502,
+    "image": null
+  },
+  {
+    "name": "Papa Frita Liz Surtida Six Pack",
+    "code": "146",
+    "category": "PAPA SURTIDA FRITA LIZ",
+    "presentation": "Six Pack",
+    "weight": "35 g x 6 / 210 g",
+    "price": 8950,
+    "flavors": ["Limón Sour", "Pollo BBQ", "Mayonesa"],
+    "image": null
+  },
+  {
+    "name": "Papa Frita Liz Surtida Docena",
+    "code": "152",
+    "category": "PAPA SURTIDA FRITA LIZ",
+    "presentation": "Docena",
+    "weight": "35 g x 12 / 420 g",
+    "price": 17850,
+    "flavors": ["Limón Sour", "Pollo BBQ", "Mayonesa"],
+    "image": null
+  },
+  {
+    "name": "Chicharrón Primavera Mediano Natural",
+    "code": "310",
+    "category": "CHICHARRONES",
+    "presentation": "Mediano Natural",
+    "weight": "30 g",
+    "price": 3900,
+    "image": null
+  },
+  {
+    "name": "Chicharrón Primavera Familiar Natural",
+    "code": "315",
+    "category": "CHICHARRONES",
+    "presentation": "Familiar Natural",
+    "weight": "70 g",
+    "price": 8000,
+    "image": null
+  },
+  {
+    "name": "Chicharrón Limón Mediano",
+    "code": "312",
+    "category": "CHICHARRONES",
+    "presentation": "Mediano Limón",
+    "weight": "30 g",
+    "price": 4200,
+    "image": null
+  },
+  {
+    "name": "Tocineta Mediana",
+    "code": "413",
+    "category": "TOCINETAS",
+    "presentation": "Única presentación",
+    "weight": "40 g",
+    "price": 1700,
+    "image": null
+  },
+  {
+    "name": "Aros de Trigo Sabor Limón",
+    "code": "409",
+    "category": "AROS DE TRIGO",
+    "presentation": "Bolsa x 30 unidades de 8 g",
+    "weight": "240 g",
+    "price": 6450,
+    "image": null
+  },
+  {
+    "name": "Aros de Trigo Sabor Pollo",
+    "code": "408",
+    "category": "AROS DE TRIGO",
+    "presentation": "Bolsa x 30 unidades de 8 g",
+    "weight": "240 g",
+    "price": 6450,
+    "image": null
+  }
+]

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Mecatico D&R: pasabocas con el amor de Desch y Ricky." />
+    <title>Mecatico D&R | Pasabocas con amor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="announcement">Hecho para compartir momentos que saben bonito <span aria-hidden="true">♥</span></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#inicio" aria-label="Mecatico D&R, volver al inicio">
+          <img class="brand-logo" src="img/2Logo1-new.png" alt="Mecatico D&amp;R" />
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Abrir menú</span>
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#beneficios">Lo que nos mueve</a>
+          <a href="#productos">Productos</a>
+          <button class="cart-button" type="button" data-cart-button>
+            <span aria-hidden="true">▢</span> Mi carrito (<b data-cart-count>0</b>)
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> Pasabocas hechos para compartir</p>
+          <h1>De nuestro amor nació una idea: <em>compartir contigo</em> un mundo lleno de sabor.</h1>
+          <p class="hero-description">En Mecatico D&amp;R celebramos lo sencillo: una mesa llena, una buena conversación y ese pasabocas que alegra el día.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#productos">Ver productos <span aria-hidden="true">↗</span></a>
+            <button class="button button-ghost" type="button" data-cart-button>Mi carrito <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="hero-note"><span aria-hidden="true">✦</span> Pasabocas con el amor de Desch y Ricky</p>
+        </div>
+        <div class="hero-visual" aria-label="Selección de pasabocas sobre una mesa de madera">
+          <img src="img/1logo-new.png" alt="Mecatico D&amp;R, pasabocas con el amor de Deschanel y Ricky" />
+        </div>
+      </section>
+
+      <section class="benefits-section" id="beneficios">
+        <div class="section-intro">
+          <p class="eyebrow"><span></span> Lo que ponemos en cada bocado</p>
+          <h2>Pequeños detalles,<br /><em>grandes momentos.</em></h2>
+        </div>
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon icon-yellow" aria-hidden="true">✦</div>
+            <h3>Productos de calidad</h3>
+            <p>Elegimos cada ingrediente para que lo rico también se sienta especial.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon icon-red" aria-hidden="true">♥</div>
+            <h3>Hechos con amor</h3>
+            <p>Recetas preparadas con cuidado, cariño y ese toque que nos representa.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon icon-green" aria-hidden="true">⌁</div>
+            <h3>Ideales para compartir</h3>
+            <p>Para llevar a la reunión, sorprender a alguien o darte un gusto.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon icon-wood" aria-hidden="true">☀</div>
+            <h3>Más sabor en tu día</h3>
+            <p>Un momento sencillo puede convertirse en tu parte favorita del día.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="product-teaser catalog-section" id="productos">
+        <div class="catalog-heading">
+          <p class="eyebrow"><span></span> Catálogo Mecatico D&amp;R</p>
+          <h2>Un mundo lleno<br /><em>de sabor.</em></h2>
+          <p class="teaser-copy">Encuentra pasabocas para compartir, regalar o disfrutar en cualquier momento.</p>
+        </div>
+        <div class="catalog-tools" aria-label="Herramientas del catálogo">
+          <label class="search-field">
+            <span class="sr-only">Buscar productos</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="product-search" type="search" placeholder="Buscar un pasabocas" autocomplete="off" />
+          </label>
+          <div class="category-filters" role="group" aria-label="Filtrar por categoría" data-category-filters>
+            <button class="filter-button active" type="button" data-category="Todos" aria-pressed="true">Todos</button>
+          </div>
+        </div>
+        <div class="catalog-grid" data-product-grid aria-live="polite"></div>
+        <p class="catalog-empty" data-catalog-empty hidden>No encontramos productos con esa búsqueda.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#inicio"><img class="brand-logo" src="img/2Logo1-new.png" alt="Mecatico D&amp;R" /></a>
+      <p>Pasabocas con el amor de Desch y Ricky.</p>
+      <span class="footer-heart" aria-hidden="true">♥</span>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" data-toast>Tu carrito estará disponible muy pronto.</div>
+
+    <div class="cart-backdrop" data-cart-backdrop hidden></div>
+    <aside class="cart-drawer" data-cart-drawer aria-hidden="true" aria-labelledby="cart-title">
+      <div class="cart-drawer-header">
+        <div>
+          <p class="cart-kicker">Tu selección</p>
+          <h2 id="cart-title">Mi carrito</h2>
+          <p class="cart-selected-count" data-cart-selected-count>0 productos seleccionados</p>
+        </div>
+        <button class="cart-close" type="button" data-cart-close aria-label="Cerrar carrito">×</button>
+      </div>
+      <div class="cart-items" data-cart-items></div>
+      <div class="cart-empty" data-cart-empty hidden>Tu carrito está vacío. Elige algo rico para comenzar.</div>
+      <div class="cart-summary" data-cart-summary>
+        <div><span>Subtotal productos</span><strong data-cart-subtotal>$0</strong></div>
+        <div><span>Domicilio</span><strong>Por calcular</strong></div>
+        <div class="cart-total"><span>Total productos</span><strong data-cart-total>$0</strong></div>
+      </div>
+      <div class="cart-actions">
+        <button class="button button-ghost" type="button" data-cart-continue>Seguir comprando</button>
+        <button class="button button-primary" type="button" data-cart-next>Continuar pedido</button>
+      </div>
+    </aside>
+
+    <div class="order-layer" data-order-layer hidden>
+      <section class="order-panel" data-customer-panel aria-labelledby="customer-title" hidden>
+        <div class="order-panel-header">
+          <div>
+            <p class="cart-kicker">Siguiente paso</p>
+            <h2 id="customer-title">Datos de entrega</h2>
+          </div>
+          <button class="cart-close" type="button" data-order-close aria-label="Cerrar formulario">×</button>
+        </div>
+        <form class="customer-form" data-customer-form novalidate>
+          <p class="form-intro">Completa tus datos para preparar la confirmación de tu pedido.</p>
+          <div class="form-grid">
+            <label><span>Nombre completo *</span><input name="fullName" type="text" autocomplete="name" required /></label>
+            <label><span>Número de celular *</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required /></label>
+            <label><span>Número de WhatsApp *</span><input name="whatsapp" type="tel" inputmode="tel" required /></label>
+            <label class="same-whatsapp-option"><span><input name="sameWhatsapp" type="checkbox" data-sync-whatsapp /> Mi número de WhatsApp es el mismo del celular</span></label>
+            <fieldset class="delivery-options">
+              <legend>Tipo de entrega *</legend>
+              <label class="option-card"><input name="deliveryType" type="radio" value="Domicilio" /> <span>Domicilio</span></label>
+              <label class="option-card"><input name="deliveryType" type="radio" value="Recoger pedido" /> <span>Recoger pedido</span></label>
+            </fieldset>
+            <div class="address-fields" data-address-fields>
+              <label><span>Ciudad / municipio *</span><input name="city" type="text" autocomplete="address-level2" /></label>
+              <label><span>Barrio *</span><input name="neighborhood" type="text" /></label>
+              <label><span>Dirección de entrega *</span><input name="address" type="text" autocomplete="street-address" /></label>
+              <label><span>Referencia de la dirección *</span><input name="reference" type="text" /></label>
+              <p class="delivery-note" data-delivery-note hidden>Valor del domicilio: se confirmará según zona y disponibilidad.</p>
+            </div>
+            <label><span>Observaciones del pedido <small>(opcional)</small></span><textarea name="notes" rows="3"></textarea></label>
+            <fieldset class="payment-options">
+              <legend>Método de pago *</legend>
+              <label class="option-card"><input name="payment" type="radio" value="Nequi" /> <span>Nequi</span></label>
+              <label class="option-card"><input name="payment" type="radio" value="Efectivo" /> <span>Efectivo</span></label>
+              <label class="option-card"><input name="payment" type="radio" value="Llave" /> <span>Llave</span></label>
+            </fieldset>
+          </div>
+          <p class="form-error" data-form-error role="alert" hidden></p>
+          <div class="order-panel-actions">
+            <button class="button button-ghost" type="button" data-form-back>Volver al carrito</button>
+            <button class="button button-primary" type="submit">Revisar pedido</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="order-panel confirmation-panel" data-confirmation-panel aria-labelledby="confirmation-title" hidden>
+        <div class="order-panel-header">
+          <div>
+            <p class="cart-kicker">Última revisión</p>
+            <h2 id="confirmation-title">Confirma tu pedido</h2>
+          </div>
+          <button class="cart-close" type="button" data-order-close aria-label="Cerrar confirmación">×</button>
+        </div>
+        <div class="confirmation-content" data-confirmation-content></div>
+        <p class="confirmed-note" data-confirmed-note hidden>Pedido confirmado. Ahora envíalo por WhatsApp.</p>
+        <div class="order-panel-actions">
+          <button class="button button-ghost" type="button" data-edit-order>Volver y editar</button>
+          <button class="button button-primary" type="button" data-confirm-order>Confirmar pedido</button>
+        </div>
+        <div class="whatsapp-actions" data-whatsapp-actions hidden>
+          <button class="button whatsapp-primary" type="button" data-whatsapp-main>Enviar al 302 755 26 84</button>
+          <button class="button whatsapp-secondary" type="button" data-whatsapp-copy>Enviar al 313 620 99 40</button>
+        </div>
+      </section>
+
+      <section class="order-panel thank-you-panel" data-thank-you-panel hidden aria-labelledby="thank-you-title">
+        <p class="cart-kicker">Pedido recibido</p>
+        <h2 id="thank-you-title">❤️ ¡Gracias por tu pedido!</h2>
+        <p>Mecatico D&amp;R recibió tu solicitud por WhatsApp.<br />Muy pronto nos comunicaremos contigo.</p>
+        <button class="button button-primary" type="button" data-continue-shopping>Seguir comprando</button>
+      </section>
+    </div>
+
+    <button class="mobile-cart-bar" type="button" data-mobile-cart aria-label="Abrir mi pedido">
+      <span aria-hidden="true">🛒</span>
+      <span>Mi pedido · <b data-mobile-cart-count>0</b> unidades · <strong data-mobile-cart-total>$0</strong></span>
+      <span aria-hidden="true">→</span>
+    </button>
+    <script src="app.js"></script>
+  </body>
+</html>
