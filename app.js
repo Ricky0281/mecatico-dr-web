@@ -195,6 +195,8 @@ const sameWhatsappInput = document.querySelector('[data-sync-whatsapp]');
 let customerData = null;
 const WHATSAPP_MAIN = '573027552684';
 const WHATSAPP_COPY = '573136209940';
+const CALI_DELIVERY_FEE = 8000;
+const CALI_MINIMUM_PRODUCTS = 20000;
 
 const getCartProducts = () => cart.map((line) => {
   const product = allProducts.find((item) => String(item.code) === String(line.code));
@@ -204,6 +206,31 @@ const getCartProducts = () => cart.map((line) => {
 const getCartUnits = () => cart.reduce((total, line) => total + line.quantity, 0);
 
 const getCartSubtotal = () => getCartProducts().reduce((total, product) => total + (Number(product.price) * product.quantity), 0);
+
+const normalizeCity = (value) => String(value || '')
+  .trim()
+  .toLocaleLowerCase('es-CO')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '');
+
+function getDeliveryData(data = customerData) {
+  const deliveryType = data?.deliveryType || customerForm?.querySelector('input[name="deliveryType"]:checked')?.value || '';
+  const city = data?.city || customerForm?.elements.city?.value || '';
+
+  if (deliveryType === 'Recoger pedido') {
+    return { type: deliveryType, label: '$0', fee: 0, total: getCartSubtotal(), isCali: false, isConfirmed: true };
+  }
+
+  if (deliveryType === 'Domicilio' && normalizeCity(city) === 'cali') {
+    return { type: deliveryType, label: formatPrice(CALI_DELIVERY_FEE), fee: CALI_DELIVERY_FEE, total: getCartSubtotal() + CALI_DELIVERY_FEE, isCali: true, isConfirmed: true };
+  }
+
+  if (deliveryType === 'Domicilio') {
+    return { type: deliveryType, label: 'Por confirmar', fee: 0, total: getCartSubtotal(), isCali: false, isConfirmed: false };
+  }
+
+  return { type: '', label: 'Por calcular', fee: 0, total: getCartSubtotal(), isCali: false, isConfirmed: false };
+}
 
 function updateProductCartStatuses() {
   const quantities = new Map(cart.map((line) => [String(line.code), line.quantity]));
@@ -218,6 +245,7 @@ function renderCart() {
   const productsInCart = getCartProducts();
   const units = getCartUnits();
   const subtotal = getCartSubtotal();
+  const deliveryData = getDeliveryData();
 
   if (cartItems) {
     cartItems.innerHTML = productsInCart.map((product) => `
@@ -242,7 +270,10 @@ function renderCart() {
   if (cartEmpty) cartEmpty.hidden = productsInCart.length !== 0;
   if (cartSummary) cartSummary.hidden = false;
   if (cartSubtotal) cartSubtotal.textContent = formatPrice(subtotal);
-  if (cartTotal) cartTotal.textContent = formatPrice(subtotal);
+  document.querySelectorAll('[data-cart-delivery]').forEach((delivery) => {
+    delivery.textContent = deliveryData.label;
+  });
+  if (cartTotal) cartTotal.textContent = formatPrice(deliveryData.total);
   document.querySelectorAll('[data-cart-selected-count]').forEach((count) => {
     count.textContent = `${productsInCart.length} ${productsInCart.length === 1 ? 'producto seleccionado' : 'productos seleccionados'}`;
   });
@@ -255,7 +286,7 @@ function renderCart() {
   if (mobileCart) {
     mobileCart.hidden = units === 0;
     mobileCart.querySelector('[data-mobile-cart-count]').textContent = units;
-    mobileCart.querySelector('[data-mobile-cart-total]').textContent = formatPrice(subtotal);
+    mobileCart.querySelector('[data-mobile-cart-total]').textContent = formatPrice(deliveryData.total);
   }
 }
 
@@ -367,9 +398,20 @@ function setDeliveryType() {
   const isHomeDelivery = selected === 'Domicilio';
   if (addressFields) addressFields.hidden = !isHomeDelivery;
   if (deliveryNote) deliveryNote.hidden = !isHomeDelivery;
+  if (isHomeDelivery && deliveryNote) {
+    const city = customerForm?.elements.city?.value || '';
+    if (normalizeCity(city) === 'cali') {
+      deliveryNote.textContent = `Valor del domicilio en Cali: ${formatPrice(CALI_DELIVERY_FEE)}. Pedido mínimo en productos: ${formatPrice(CALI_MINIMUM_PRODUCTS)}.`;
+    } else if (city.trim()) {
+      deliveryNote.textContent = 'El valor del domicilio fuera de Cali se confirmará antes de realizar la entrega.';
+    } else {
+      deliveryNote.textContent = 'Ingresa la ciudad o municipio para calcular la condición del domicilio.';
+    }
+  }
   addressFields?.querySelectorAll('input').forEach((input) => {
     input.required = isHomeDelivery;
   });
+  renderCart();
 }
 
 function openOrderPanel(panel) {
@@ -479,6 +521,12 @@ function validateCustomerForm() {
       }
     }
   }
+  const deliveryData = getDeliveryData({ deliveryType, city: formData.get('city') });
+  if (deliveryData.isCali && getCartSubtotal() < CALI_MINIMUM_PRODUCTS) {
+    const missing = CALI_MINIMUM_PRODUCTS - getCartSubtotal();
+    showFormError(`Para domicilio, el pedido mínimo en productos es de ${formatPrice(CALI_MINIMUM_PRODUCTS)}. Te faltan ${formatPrice(missing)} para completar tu pedido.`);
+    return false;
+  }
   if (!payment) {
     showFormError('Selecciona un método de pago.');
     return false;
@@ -492,6 +540,7 @@ function renderConfirmation() {
   if (!confirmationContent || !customerData) return;
   resetConfirmationState();
   const productsInCart = getCartProducts();
+  const deliveryData = getDeliveryData(customerData);
   const deliveryAddress = customerData.deliveryType === 'Domicilio'
     ? `${customerData.city}, ${customerData.neighborhood}, ${customerData.address}. Referencia: ${customerData.reference}`
     : 'No aplica: recoger pedido';
@@ -515,14 +564,18 @@ function renderConfirmation() {
     </div>
     <div class="confirmation-totals">
       <div><span>Subtotal productos</span><strong>${formatPrice(getCartSubtotal())}</strong></div>
-      <div><span>Domicilio</span><strong>Por confirmar</strong></div>
-      <div><span>Total productos</span><strong>${formatPrice(getCartSubtotal())}</strong></div>
+      <div><span>Domicilio</span><strong>${deliveryData.label}</strong></div>
+      <div><span>Total productos</span><strong>${formatPrice(deliveryData.total)}</strong></div>
     </div>
   `;
 }
 
 customerForm?.querySelectorAll('input[name="deliveryType"]').forEach((input) => {
   input.addEventListener('change', setDeliveryType);
+});
+
+customerForm?.elements.city?.addEventListener('input', () => {
+  setDeliveryType();
 });
 
 sameWhatsappInput?.addEventListener('change', syncWhatsappWithPhone);
@@ -596,8 +649,8 @@ function buildWhatsappMessage() {
       ''
     ]),
     `*Subtotal productos:* ${formatPrice(getCartSubtotal())}`,
-    '*Domicilio:* Por confirmar',
-    `*TOTAL:* ${formatPrice(getCartSubtotal())}`,
+    `*Domicilio:* ${getDeliveryData(customerData).label}`,
+    `${getDeliveryData(customerData).isConfirmed ? '*TOTAL:*' : '*TOTAL productos:*'} ${formatPrice(getDeliveryData(customerData).total)}`,
     ...(String(customerData.notes || '').trim() ? [`*Observación:* ${String(customerData.notes).trim()}`] : []),
     '',
     '*Gracias por comprar en Mecatico D&R*',
