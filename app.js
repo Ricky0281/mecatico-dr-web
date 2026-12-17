@@ -40,7 +40,7 @@ const productVisual = (product) => {
   const imagePath = product.image || `img/products/${encodeURIComponent(product.code)}.png`;
   return `
     <img class="product-photo" src="${escapeHtml(imagePath)}" alt="${escapeHtml(product.name)}" loading="lazy" />
-    <div class="product-placeholder" aria-label="Imagen próximamente disponible"><span aria-hidden="true">♥</span><strong>M</strong><small>D&amp;R</small><em>Imagen próximamente</em></div>
+    <div class="product-placeholder" aria-label="Imagen próximamente disponible"><span aria-hidden="true">♥</span><strong>M</strong><small>Puro Antojo</small><em>Imagen próximamente</em></div>
   `;
 };
 
@@ -636,7 +636,7 @@ function buildWhatsappMessage() {
   const whatsappDigits = String(customerData.whatsapp || '').replace(/\D/g, '');
   const samePhone = phoneDigits && phoneDigits === whatsappDigits;
   const message = [
-    '*NUEVO PEDIDO | MECATICO D&R*',
+    '*NUEVO PEDIDO | MECATICO Puro Antojo*',
     '',
     `*Cliente:* ${customerData.fullName}`,
     `*WhatsApp:* ${customerData.whatsapp}`,
@@ -664,8 +664,8 @@ function buildWhatsappMessage() {
     `${getDeliveryData(customerData).isConfirmed ? '*TOTAL:*' : '*TOTAL productos:*'} ${formatPrice(getDeliveryData(customerData).total)}`,
     ...(String(customerData.notes || '').trim() ? [`*Observación:* ${String(customerData.notes).trim()}`] : []),
     '',
-    '*Gracias por comprar en Mecatico D&R*',
-    '*Pasabocas con el amor de Desch y Ricky.*'
+    '*Gracias por comprar en Mecatico Puro Antojo*',
+    '*Un mundo de sabor para compartir.*'
   ];
 
   return message.filter((line, index, lines) => !(line === '' && lines[index - 1] === '')).join('\n');
