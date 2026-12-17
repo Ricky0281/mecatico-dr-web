@@ -434,3 +434,174 @@ body.cart-open { overflow: hidden; }
     top: 6%;
   }
 }
+
+
+/* Beneficios organicos estilo Mecatico */
+.benefits-section {
+  isolation: isolate;
+}
+
+.benefits-section::before {
+  position: absolute;
+  content: '';
+  z-index: 0;
+  inset: 18px 4% 16px;
+  pointer-events: none;
+  opacity: .34;
+  background:
+    radial-gradient(circle at 8% 30%, rgba(255, 201, 0, .28) 0 18px, transparent 19px),
+    radial-gradient(circle at 15% 76%, rgba(155, 84, 47, .13) 0 26px, transparent 27px),
+    radial-gradient(ellipse at 88% 30%, rgba(23, 99, 63, .10) 0 44px, transparent 45px),
+    radial-gradient(circle at 82% 77%, rgba(227, 61, 36, .10) 0 20px, transparent 21px);
+}
+
+.benefits-grid {
+  align-items: start;
+}
+
+.benefit-card {
+  overflow: visible;
+  min-height: 205px;
+  border: 2px solid rgba(23, 99, 63, .24);
+  box-shadow: 0 9px 0 rgba(155, 84, 47, .12), 0 16px 26px rgba(91, 48, 17, .08);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.benefit-card::before,
+.benefit-card::after {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  pointer-events: none;
+}
+
+.benefit-card::before {
+  width: 66px;
+  height: 66px;
+  opacity: .17;
+  background: var(--yellow);
+  border: 2px solid rgba(155, 84, 47, .16);
+}
+
+.benefit-card::after {
+  width: 28px;
+  height: 28px;
+  opacity: .12;
+  background: var(--green);
+}
+
+.benefit-card:nth-child(1) {
+  border-radius: 42% 58% 46% 54% / 34% 40% 60% 66%;
+  transform: translateY(10px) rotate(-1.2deg);
+}
+.benefit-card:nth-child(1)::before {
+  right: -20px;
+  top: -18px;
+  border-radius: 48% 52% 45% 55% / 50% 42% 58% 50%;
+}
+.benefit-card:nth-child(1)::after {
+  left: -11px;
+  bottom: 16px;
+  border-radius: 50%;
+}
+
+.benefit-card:nth-child(2) {
+  border-radius: 54px 24px 58px 30px / 42px 64px 38px 58px;
+  transform: translateY(-8px) rotate(.8deg);
+}
+.benefit-card:nth-child(2)::before {
+  left: -24px;
+  top: 24px;
+  width: 72px;
+  height: 38px;
+  border-radius: 55% 45% 60% 40% / 64% 36% 64% 36%;
+  transform: rotate(-24deg);
+}
+.benefit-card:nth-child(2)::after {
+  right: 8px;
+  bottom: -11px;
+  border-radius: 55% 45% 55% 45%;
+}
+
+.benefit-card:nth-child(3) {
+  border-radius: 28px 64px 34px 58px / 58px 30px 62px 34px;
+  transform: translateY(16px) rotate(-.6deg);
+}
+.benefit-card:nth-child(3)::before {
+  right: -18px;
+  bottom: 14px;
+  width: 68px;
+  height: 48px;
+  border-radius: 58% 42% 63% 37% / 45% 57% 43% 55%;
+  transform: rotate(18deg);
+}
+.benefit-card:nth-child(3)::after {
+  left: 14px;
+  top: -12px;
+  border-radius: 50%;
+}
+
+.benefit-card:nth-child(4) {
+  border-radius: 48% 52% 42% 58% / 38% 46% 54% 62%;
+  transform: translateY(-2px) rotate(1.1deg);
+}
+.benefit-card:nth-child(4)::before {
+  left: -18px;
+  bottom: -14px;
+  border-radius: 50%;
+  box-shadow:
+    25px -8px 0 rgba(255, 201, 0, .46),
+    48px 4px 0 rgba(255, 201, 0, .32);
+}
+.benefit-card:nth-child(4)::after {
+  right: -10px;
+  top: 22px;
+  border-radius: 50%;
+}
+
+.benefit-card:hover {
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow: 0 7px 0 rgba(155, 84, 47, .13), 0 18px 32px rgba(91, 48, 17, .12);
+}
+
+@media (min-width: 1020px) {
+  .benefits-section {
+    padding-top: 36px;
+    padding-bottom: 54px;
+  }
+
+  .section-intro {
+    margin-bottom: 12px;
+  }
+
+  .benefits-grid {
+    gap: 20px;
+    padding: 14px 0 20px;
+  }
+
+  .benefit-card {
+    min-height: 188px;
+    padding: 23px 22px 21px;
+  }
+}
+
+@media (max-width: 699px) {
+  .benefits-grid {
+    gap: 14px;
+  }
+
+  .benefit-card,
+  .benefit-card:nth-child(1),
+  .benefit-card:nth-child(2),
+  .benefit-card:nth-child(3),
+  .benefit-card:nth-child(4) {
+    min-height: 210px;
+    transform: none;
+    border-radius: 24px 34px 26px 36px;
+  }
+
+  .benefit-card::before,
+  .benefit-card::after {
+    display: none;
+  }
+}
