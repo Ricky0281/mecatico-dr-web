@@ -464,7 +464,7 @@ body.cart-open { overflow: hidden; }
   min-height: 205px;
   border: 2px solid rgba(23, 99, 63, .24);
   box-shadow: 0 9px 0 rgba(155, 84, 47, .12), 0 16px 26px rgba(91, 48, 17, .08);
-  transition: transform .22s ease, box-shadow .22s ease;
+  transition: transform .22s ease, translate .22s ease, rotate .22s ease, box-shadow .22s ease;
 }
 
 .benefit-card::before,
@@ -560,7 +560,7 @@ body.cart-open { overflow: hidden; }
 }
 
 .benefit-card:hover {
-  transform: translateY(-4px) rotate(0deg);
+  z-index: 2;
   box-shadow: 0 7px 0 rgba(155, 84, 47, .13), 0 18px 32px rgba(91, 48, 17, .12);
 }
 
@@ -702,5 +702,17 @@ body.cart-open { overflow: hidden; }
 
   .benefit-card {
     min-height: 225px;
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .benefit-card:hover {
+    translate: 0 -10px;
+    rotate: 2deg;
+  }
+
+  .benefit-card:nth-child(even):hover {
+    rotate: -2deg;
   }
 }
