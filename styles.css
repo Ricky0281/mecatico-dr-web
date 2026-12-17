@@ -605,3 +605,102 @@ body.cart-open { overflow: hidden; }
     display: none;
   }
 }
+
+
+/* Beneficios organicos v2 - cambio visible */
+@media (min-width: 700px) {
+  .benefits-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+    align-items: center;
+    padding: 18px 8px 24px;
+  }
+
+  .benefit-card {
+    min-height: 215px;
+    padding: 28px 26px;
+    border-width: 2px;
+    background:
+      radial-gradient(circle at 28% 22%, rgba(255,255,255,.66) 0 18%, transparent 19%),
+      linear-gradient(145deg, #fff9df, #f8efc8);
+  }
+
+  .benefit-card:nth-child(1) {
+    border-radius: 48% 52% 46% 54% / 40% 43% 57% 60%;
+    transform: translateY(20px) rotate(-2.6deg);
+  }
+
+  .benefit-card:nth-child(2) {
+    border-radius: 58% 42% 56% 44% / 34% 58% 42% 66%;
+    transform: translateY(-16px) rotate(2deg);
+  }
+
+  .benefit-card:nth-child(3) {
+    border-radius: 39% 61% 45% 55% / 57% 36% 64% 43%;
+    transform: translateY(26px) rotate(-1.8deg);
+  }
+
+  .benefit-card:nth-child(4) {
+    border-radius: 54% 46% 62% 38% / 46% 60% 40% 54%;
+    transform: translateY(-8px) rotate(2.4deg);
+  }
+
+  .benefit-card:nth-child(1)::before {
+    width: 84px;
+    height: 56px;
+    right: -30px;
+    top: 8px;
+    border-radius: 50%;
+    transform: rotate(18deg);
+  }
+
+  .benefit-card:nth-child(2)::before {
+    width: 92px;
+    height: 42px;
+    left: -36px;
+    top: 45px;
+    border-radius: 70% 30% 68% 32% / 56% 44% 56% 44%;
+    transform: rotate(-28deg);
+  }
+
+  .benefit-card:nth-child(3)::before {
+    width: 76px;
+    height: 64px;
+    right: -26px;
+    bottom: 10px;
+    border-radius: 42% 58% 34% 66% / 63% 35% 65% 37%;
+    transform: rotate(22deg);
+  }
+
+  .benefit-card:nth-child(4)::before {
+    width: 62px;
+    height: 62px;
+    left: -28px;
+    bottom: -14px;
+    border-radius: 50%;
+    box-shadow:
+      28px -10px 0 rgba(255, 201, 0, .42),
+      55px 3px 0 rgba(255, 201, 0, .28);
+  }
+}
+
+@media (min-width: 1020px) {
+  .benefits-section {
+    padding-top: 28px;
+    padding-bottom: 42px;
+  }
+
+  .section-intro {
+    margin-bottom: 4px;
+  }
+
+  .benefits-grid {
+    width: 82vw;
+    max-width: 1180px;
+    min-height: 300px;
+  }
+
+  .benefit-card {
+    min-height: 225px;
+  }
+}
