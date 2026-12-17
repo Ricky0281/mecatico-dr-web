@@ -733,3 +733,34 @@ body.cart-open { overflow: hidden; }
 @media (min-width: 1020px) {
   .hero h1 { font-size: clamp(2.15rem, 2.95vw, 3.15rem); }
 }
+
+
+/* Precio y controles de compra */
+.catalog-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr));
+}
+.product-card .product-card-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.product-card-footer > * { grid-column: 1; min-width: 0; }
+.product-card-footer .product-purchase-row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+.product-purchase-row .quantity-control { gap: 2px; padding: 2px 4px; min-height: 46px; }
+.product-purchase-row .quantity-control button { width: 28px; height: 38px; }
+.product-purchase-row .add-button {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 5px;
+  font-size: .8rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.product-card-footer .product-cart-status { margin: 0; }
+.product-card-footer .product-cart-status:empty { display: none; }
